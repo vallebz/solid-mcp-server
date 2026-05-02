@@ -1,0 +1,916 @@
+{
+  "info": {
+    "_postman_id": "1cba1f0c-b76c-4b9c-8027-cfe700e3b78c",
+    "name": "MCP Solid Multi-Agent Testing",
+    "description": "Complete collection for testing multi-agent Solid Pod access with ACL enforcement",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "21091898"
+  },
+  "item": [
+    {
+      "name": "Setup & Admin",
+      "item": [
+        {
+          "name": "1. Register Agent1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.environment.set('agentId', pm.request.body.raw ? JSON.parse(pm.request.body.raw).id : 'agent-1');",
+                  "    console.log('✅ Agent registered: ' + pm.environment.get('agentId'));",
+                  "} else {",
+                  "    console.log('❌ Registration failed');",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-admin-token",
+                "value": "{{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"agent-1\",\n  \"webId\": \"{{agent1WebId}}\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/agents",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "agents"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1. Register Agent2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.environment.set('agentId', pm.request.body.raw ? JSON.parse(pm.request.body.raw).id : 'agent-1');",
+                  "    console.log('✅ Agent registered: ' + pm.environment.get('agentId'));",
+                  "} else {",
+                  "    console.log('❌ Registration failed');",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-admin-token",
+                "value": "{{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"agent-2\",\n  \"webId\": \"{{agent2WebId}}\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/agents",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "agents"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Agent1 Login (mit Solid Credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const responseBody = pm.response.json();",
+                  "    pm.environment.set('agentIsLoggedIn', responseBody.isLoggedIn);",
+                  "    pm.environment.set('agentWebIdResponse', responseBody.webId);",
+                  "    console.log('✅ Agent login successful');",
+                  "    console.log('   WebID: ' + responseBody.webId);",
+                  "    console.log('   Logged in: ' + responseBody.isLoggedIn);",
+                  "} else {",
+                  "    console.log('❌ Agent login failed: ' + pm.response.statusCode);",
+                  "    console.log(pm.response.text());",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-admin-token",
+                "value": "{{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientId\": \"{{agent1ClientId}}\",\n  \"clientSecret\": \"{{agent1ClientSecret}}\",\n  \"oidcIssuer\": \"{{oidcIssuer}}\",\n  \"agentId\": \"agent-1\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Agent2 Login (mit Solid Credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const responseBody = pm.response.json();",
+                  "    pm.environment.set('agentIsLoggedIn', responseBody.isLoggedIn);",
+                  "    pm.environment.set('agentWebIdResponse', responseBody.webId);",
+                  "    console.log('✅ Agent login successful');",
+                  "    console.log('   WebID: ' + responseBody.webId);",
+                  "    console.log('   Logged in: ' + responseBody.isLoggedIn);",
+                  "} else {",
+                  "    console.log('❌ Agent login failed: ' + pm.response.statusCode);",
+                  "    console.log(pm.response.text());",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-admin-token",
+                "value": "{{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientId\": \"{{agent2ClientId}}\",\n  \"clientSecret\": \"{{agent2ClientSecret}}\",\n  \"oidcIssuer\": \"{{oidcIssuer}}\",\n  \"agentId\": \"agent-2\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Check Session Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "console.log('🔍 Server Session Status:');",
+                  "console.log('   Server WebID: ' + (response.serverSession?.webId || 'not logged in'));",
+                  "console.log('   Server Logged In: ' + response.serverSession?.isLoggedIn);",
+                  "console.log('');",
+                  "console.log('👤 Agent Sessions:');",
+                  "response.agentSessions?.forEach(as => {",
+                  "    console.log('   - Agent ' + as.agentId + ':');",
+                  "    console.log('     WebID: ' + as.webId);",
+                  "    console.log('     Logged In: ' + as.isLoggedIn);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-admin-token",
+                "value": "{{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/session",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "session"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3a. Switch to Admin Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    console.log('✅ Active session switched to admin');",
+                  "} else {",
+                  "    console.log('❌ Switching session failed');",
+                  "    console.log(pm.response.text());",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-admin-token",
+                "value": "{{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/session/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "session", "active"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3b. Switch to Agent1 Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    console.log('✅ Active session switched to agent-1');",
+                  "} else {",
+                  "    console.log('❌ Switching session failed');",
+                  "    console.log(pm.response.text());",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-admin-token",
+                "value": "{{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": \"agent\",\n  \"agentId\": \"agent-1\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/session/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "session", "active"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3c. Switch to Unauthenticated Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    console.log('✅ Active session switched to unauthenticated/public access');",
+                  "} else {",
+                  "    console.log('❌ Switching session failed');",
+                  "    console.log(pm.response.text());",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-admin-token",
+                "value": "{{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": \"unauthenticated\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/session/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "session", "active"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4. Initialize MCP Connection (once for all MCP tool calls via Postman)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sse",
+              "host": ["{{baseUrl}}"],
+              "path": ["sse"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MCP - Tool Calls (Agent 1)",
+      "item": [
+        {
+          "name": "1. Read File (WITH Agent Identity)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "console.log('📄 File content read:');",
+                  "console.log(pm.response.text().substring(0, 200) + '...');"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"read-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{testFileUrl}}\",\n      \"agentId\": \"agent-1\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1. 401 Read File (WITH Agent Identity) Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "console.log('📄 File content read:');",
+                  "console.log(pm.response.text().substring(0, 200) + '...');"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"read-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{podUri}}private/private-test.txt\",\n      \"agentId\": \"agent-1\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Write File (WITH Agent Identity)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"write-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{testFileUrl}}\",\n      \"content\": \"Updated content by agent-1 at {{$timestamp}}\",\n      \"contentType\": \"text/plain\",\n      \"agentId\": \"agent-1\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Delete File (WITH Agent Identity)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"delete-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{testFileUrl}}\",\n      \"agentId\": \"agent-1\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4. Get Profile Name (WITH Agent Identity)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get-solid-profile-name\",\n    \"arguments\": {\n      \"webId\": \"{{podUri}}\",\n      \"agentId\": \"agent-1\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MCP - Tool Calls (Agent 2)",
+      "item": [
+        {
+          "name": "1. Read File (WITH Agent Identity)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "console.log('📄 File content read:');",
+                  "console.log(pm.response.text().substring(0, 200) + '...');"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"read-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{testFileUrl}}\",\n      \"agentId\": \"agent-2\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "1. 401 Read File (WITH Agent Identity) Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "console.log('📄 File content read:');",
+                  "console.log(pm.response.text().substring(0, 200) + '...');"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"read-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{podUri}}private/private-test.txt\",\n      \"agentId\": \"agent-2\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Write File (WITH Agent Identity)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"write-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{testFileUrl}}\",\n      \"content\": \"Updated content by agent-2 at {{$timestamp}}\",\n      \"contentType\": \"text/plain\",\n      \"agentId\": \"agent-2\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Delete File (WITH Agent Identity)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"delete-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{testFileUrl}}\",\n      \"agentId\": \"agent-2\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4. Get Profile Name (WITH Agent Identity)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get-solid-profile-name\",\n    \"arguments\": {\n      \"webId\": \"{{podUri}}\",\n      \"agentId\": \"agent-2\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MCP - Tool Calls (w/o Identity)",
+      "item": [
+        {
+          "name": "1. Read File (WITHOUT Agent - Server Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"read-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{testFileUrl}}\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Write File (WITHOUT Agent - Server Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 6,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"write-solid-file\",\n    \"arguments\": {\n      \"url\": \"{{testFileUrl}}\",\n      \"content\": \"Written by server at {{$timestamp}}\",\n      \"contentType\": \"text/plain\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Test Scenarios",
+      "item": [
+        {
+          "name": "⚠️ ACL Denied (Expected Failure)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"read-solid-file\",\n    \"arguments\": {\n      \"url\": \"https://uxuxe.solid.aifb.kit.edu/private-restricted-file.txt\",\n      \"agentId\": \"agent-1\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message?sessionId={{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["message"],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "{{sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "adminToken",
+      "value": "your_admin_token"
+    },
+    {
+      "key": "oidcIssuer",
+      "value": "https://solid.aifb.kit.edu"
+    },
+    {
+      "key": "podUri",
+      "value": "https://uxuxe.solid.aifb.kit.edu/"
+    },
+    {
+      "key": "testFileUrl",
+      "value": "https://uxuxe.solid.aifb.kit.edu/public-file.txt"
+    },
+    {
+      "key": "agent1WebId",
+      "value": "https://agent1.solid.aifb.kit.edu/profile/card#me"
+    },
+    {
+      "key": "agent1ClientId",
+      "value": "AGENT1_token_id"
+    },
+    {
+      "key": "agent1ClientSecret",
+      "value": "AGENT1_token_secret"
+    },
+    {
+      "key": "agent2WebId",
+      "value": "https://agent2.solid.aifb.kit.edu/profile/card#me"
+    },
+    {
+      "key": "agent2ClientId",
+      "value": "AGENT2_token_id"
+    },
+    {
+      "key": "agent2ClientSecret",
+      "value": "AGENT2_token_secret"
+    },
+    {
+      "key": "sessionId",
+      "value": "PASTE_MCP_SESSION_ID_HERE"
+    }
+  ]
+}

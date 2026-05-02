@@ -1,0 +1,40 @@
+{
+  "name": "solid-mcp-server",
+  "version": "1.0.0",
+  "main": "build/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "start": "npm run build && node build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "keywords": [
+    "mcp",
+    "solid",
+    "pod",
+    "claude"
+  ],
+  "author": "Valentin Betz",
+  "license": "MIT",
+  "description": "MCP Server access and change data on Solid Pods",
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/n3": "^1.26.1",
+    "@types/node": "^22.19.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@inrupt/solid-client": "^3.0.0",
+    "@inrupt/solid-client-authn-node": "^4.0.0",
+    "@inrupt/vocab-common-rdf": "^1.0.5",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jose": "^6.1.0",
+    "n3": "^1.17.3"
+  }
+}

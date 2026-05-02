@@ -1,0 +1,4 @@
+# Build-Artefakte
+build/
+node_modules/
+*.DS_STORE
